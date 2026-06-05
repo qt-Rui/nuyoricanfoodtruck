@@ -61,62 +61,71 @@ function FoodCard({ food, showPrice = true }: { food: Food; showPrice?: boolean 
   const [src, setSrc] = useState(food.imageUrl?.trim() ? food.imageUrl : fallback);
 
   return (
-    <article className="group relative overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white/85 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl">
-      <div className="h-1.5 w-full bg-gradient-to-r from-blue-800 via-white to-red-600" />
-
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
         <Image
           src={src || fallback}
           alt={food.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
           placeholder="blur"
           blurDataURL={BLUR_DATA_URL}
           onError={() => {
             if (src !== fallback) setSrc(fallback);
           }}
         />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent" />
 
         {showPrice && (
-          <div className="absolute right-3 top-3 rounded-full bg-blue-900/90 px-3 py-1 text-sm font-extrabold text-white shadow-sm ring-1 ring-white/30">
+          <div className="absolute right-3 top-3 rounded-full bg-brand-red px-3.5 py-1.5 text-sm font-extrabold text-white shadow-lg ring-1 ring-white/30">
             ${food.price.toFixed(2)}
           </div>
         )}
       </div>
 
-      <div className="p-5">
-        <h3 className="truncate text-lg font-extrabold text-slate-900 md:text-xl">
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="truncate text-lg font-extrabold text-brand-navy md:text-xl">
           {food.name}
         </h3>
-        <p className="mt-1 min-h-10 text-sm text-slate-600">
+        <p className="mt-1.5 min-h-10 text-sm leading-relaxed text-slate-600">
           {food.description || "No description yet."}
         </p>
       </div>
+      <div className="flag-stripe h-1.5 w-full" />
     </article>
   );
 }
 
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h2 className="text-2xl font-extrabold text-slate-900 md:text-3xl">{title}</h2>
+        <h2 className="font-display text-3xl text-brand-navy md:text-4xl">{title}</h2>
         <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
       </div>
       <div className="flex items-center gap-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-blue-800" />
-        <span className="h-2.5 w-2.5 rounded-full border border-slate-200 bg-white" />
-        <span className="h-2.5 w-2.5 rounded-full bg-red-600" />
+        <span className="h-2.5 w-2.5 rounded-full bg-brand-blue" />
+        <span className="h-2.5 w-2.5 rounded-full border border-slate-300 bg-white" />
+        <span className="h-2.5 w-2.5 rounded-full bg-brand-red" />
       </div>
     </div>
   );
 }
 
+function CategoryTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="mb-5 flex items-center gap-3 text-xl font-extrabold text-brand-navy">
+      <span className="h-5 w-1.5 rounded-full bg-brand-red" />
+      {children}
+    </h3>
+  );
+}
+
 function EmptyState({ label }: { label: string }) {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white/70 p-6 text-sm text-slate-600">
-      No items in <span className="font-semibold text-slate-900">{label}</span>.
+    <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">
+      No items in <span className="font-semibold text-slate-700">{label}</span> right now — check back soon.
     </div>
   );
 }
@@ -180,25 +189,33 @@ export default function MenuSection({ foods }: { foods: Food[] }) {
 
   return (
     <>
-      <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="w-full md:max-w-lg">
           <label htmlFor="menu-search" className="mb-2 block text-sm font-semibold text-slate-700">
-            Search Menu
+            Search the Menu
           </label>
-          <input
-            id="menu-search"
-            aria-label="Search menu"
-            placeholder="Search menu (for example: mofongo, tacos, empanadas)"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-2xl border border-slate-200 bg-white/85 px-4 py-3 shadow-sm outline-none transition focus:ring-2 focus:ring-blue-200"
-          />
-          <div className="mt-2 h-1 w-36 rounded-full bg-gradient-to-r from-blue-800 via-white to-red-600" />
+          <div className="relative">
+            <svg
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+              width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M20 20l-3.2-3.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <input
+              id="menu-search"
+              aria-label="Search menu"
+              placeholder="Try mofongo, empanadas, tostones…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full rounded-full border border-slate-200 bg-white py-3 pl-11 pr-4 shadow-sm outline-none transition focus:border-brand-blue focus:ring-2 focus:ring-blue-200"
+            />
+          </div>
         </div>
 
-        <div className="inline-flex items-center gap-2 self-start rounded-full border border-slate-200 bg-white/85 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm md:self-auto">
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-800" />
-          {totalShown} items shown
+        <div className="inline-flex items-center gap-2 self-start rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm md:self-auto">
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-red" />
+          {totalShown} {totalShown === 1 ? "item" : "items"} shown
         </div>
       </div>
 
@@ -211,18 +228,18 @@ export default function MenuSection({ foods }: { foods: Food[] }) {
           <div className="space-y-10">
             {groupedFoods.MAIN_DISHES.length > 0 && (
               <div>
-                <h3 className="mb-4 text-xl font-bold text-slate-900">Main Dishes</h3>
+                <CategoryTitle>Main Dishes</CategoryTitle>
                 {renderGrid(groupedFoods.MAIN_DISHES, "Main Dishes")}
               </div>
             )}
 
             <div>
-              <h3 className="mb-4 text-xl font-bold text-slate-900">Sides</h3>
+              <CategoryTitle>Sides</CategoryTitle>
               {renderGrid(groupedFoods.SIDES, "Sides")}
             </div>
 
             <div>
-              <h3 className="mb-4 text-xl font-bold text-slate-900">Desserts</h3>
+              <CategoryTitle>Desserts</CategoryTitle>
               {renderGrid(groupedFoods.DESSERTS, "Desserts")}
             </div>
           </div>
